@@ -69,6 +69,30 @@ The optimized production output is written to the `dist/` folder.
 
 ---
 
+## Deployment (Netlify)
+
+### Deploy via Netlify Dashboard
+
+1. Push your repository to GitHub: `https://github.com/Ksingh0023/WorkNest-`
+2. Go to [netlify.com](https://www.netlify.com) and log in.
+3. Click **Add new site → Import an existing project**.
+4. Select **GitHub** and authorize access to your `WorkNest-` repository.
+5. Configure the build settings (Netlify will auto-detect Vite):
+   - **Build Command:** `npm run build`
+   - **Publish directory:** `dist`
+6. Click **Deploy site**.
+
+### Deploy via Netlify CLI (Optional)
+
+```bash
+npm install -g netlify-cli
+netlify login
+netlify init
+netlify deploy --prod
+```
+
+---
+
 ## Project Structure
 
 ```
