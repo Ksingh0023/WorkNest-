@@ -2,7 +2,7 @@
 
 > Everything your team needs, together.
 
-WorkNest is a modern productivity and workflow management workspace. It brings tasks, projects, notes and team updates into one focused environment — helping you organize work, stay aligned and keep moving.
+WorkNest is a modern productivity and workflow management workspace. It brings tasks, projects, priorities, and deadlines into one focused environment — helping teams organize work, stay aligned, and keep moving forward with visible progress.
 
 Built as a **frontend challenge submission** for the Acdyon Technologies Frontend Challenge — Part 2: The Premium Home Page.
 
@@ -10,18 +10,17 @@ Built as a **frontend challenge submission** for the Acdyon Technologies Fronten
 
 ## Features
 
-- **Premium dark-first landing page** — dark charcoal base with warm violet + electric blue accents
-- **Asymmetric hero section** with live WorkNest workspace mockup built entirely in React
-- **Interactive product showcase** — full task board, progress panel, and activity feed
-- **Live task management demo** — click Complete on any task, watch progress update in real time
-- **Four feature cards** with hover animations and violet+blue icon palette
-- **Three-step how it works** — horizontal timeline on desktop, vertical on mobile
-- **Product principles section** — no fake testimonials or social proof
-- **Conceptual pricing preview** — clearly labelled as concept-only
-- **Responsive at 390px, 768px, 1024px, and 1440px**
-- **Accessible** — semantic HTML, ARIA labels, keyboard navigation, visible focus states
-- **Konami code Easter egg** — `↑ ↑ ↓ ↓ ← → ← → B A` → *"You found the nest. 🪺"*
-- **Clean component architecture** with reusable data arrays
+- **Editorial Dark-First Design** — Deep obsidian palette with refined iris accent (`#5e56e8`) and low-contrast borders.
+- **Asymmetric Hero Section** — Clear value proposition, dual CTAs ("Start Planning", "See How It Works"), and integrated live workspace mini-preview.
+- **Product Preview** — Connected 3-column application interface showcasing sidebar navigation, active project focus tracks, and activity feed.
+- **Compact Feature Cards** — Four core capability cards with inline icon-heading rows and structured capability checkpoints.
+- **Interactive Live Product Sandbox** — Fully functional React task management demo where clicking "Complete Task" dynamically advances milestones (40% → 60% → 80% → 100%) with a working reset control.
+- **Smooth Micro-Interaction** — Pure CSS width transition on the sandbox progress bar upon task completion.
+- **Our Approach (Philosophy)** — Three core principles connected by clean visual lines with inline icons.
+- **How It Works** — Alternating three-step vertical workflow journey illustrating the path from scattered tasks to clear progress.
+- **Work Momentum Final CTA** — Compact closing panel featuring a 4-stage momentum progression (`Plan` → `Prioritize` → `Execute` → `Progress`) and task status strip.
+- **Structured Footer** — 3 organized navigation columns with internal smooth-scrolling anchors and copyright bar.
+- **Fully Responsive** — Thoroughly tested and verified at both **390px (Mobile)** and **1440px (Desktop)** with 0 horizontal overflow.
 
 ---
 
@@ -30,10 +29,9 @@ Built as a **frontend challenge submission** for the Acdyon Technologies Fronten
 | Technology | Purpose |
 |---|---|
 | **React 19** | UI component framework |
-| **Vite** | Build tool and dev server |
+| **Vite** | Fast build tool and development server |
 | **Tailwind CSS v4** | Utility-first styling via `@tailwindcss/vite` |
 | **Lucide React** | Icon library |
-| **Inter + Manrope** | Typography (Google Fonts) |
 | **React Hooks** | State management (`useState`, `useEffect`, `useRef`) |
 
 ---
@@ -67,39 +65,7 @@ The app will be available at `http://localhost:5173`.
 npm run build
 ```
 
-The optimised output is written to the `dist/` folder.
-
----
-
-## Preview Production Build
-
-```bash
-npm run preview
-```
-
-Serves the production build locally at `http://localhost:4173`.
-
----
-
-## Deployment
-
-### Deploy to Vercel
-
-1. Push your project to a GitHub repository.
-2. Go to [vercel.com](https://vercel.com) and sign in.
-3. Click **Add New → Project** and import your repository.
-4. Vercel will automatically detect it as a Vite project.
-5. Leave the default build settings:
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-6. Click **Deploy**.
-
-Alternatively, use the Vercel CLI:
-
-```bash
-npm install -g vercel
-vercel
-```
+The optimized production output is written to the `dist/` folder.
 
 ---
 
@@ -108,51 +74,48 @@ vercel
 ```
 src/
 ├── components/
-│   ├── Navbar.jsx          # Sticky nav with mobile hamburger, scroll effects, WorkNest logo
-│   ├── Hero.jsx            # Asymmetric hero with badge, headline, and CTAs
-│   ├── HeroDashboard.jsx   # Floating workspace mockup in the hero
-│   ├── ProductShowcase.jsx # Full-width interactive task board product demo
-│   ├── Features.jsx        # Four feature cards with icons and hover effects
-│   ├── HowItWorks.jsx      # Three-step timeline (horizontal/vertical)
-│   ├── InteractiveDemo.jsx # Live kanban demo with real React state
-│   ├── Principles.jsx      # Product philosophy cards
-│   ├── Pricing.jsx         # Conceptual pricing preview
-│   ├── FinalCTA.jsx        # Bottom conversion section
-│   ├── Footer.jsx          # Clean footer with navigation
-│   └── EasterEggModal.jsx  # Konami code secret modal
-│
-├── hooks/
-│   └── useEasterEgg.js     # Konami code + logo rapid-click detection
-│
-├── App.jsx                 # Root component — assembles all sections
-├── main.jsx                # React entry point
-└── index.css               # Global styles and design system tokens
+│   ├── Navbar.jsx              # Responsive navigation with mobile menu and smooth anchor links
+│   ├── Hero.jsx                # Asymmetric hero with value proposition, CTAs, and live mini preview
+│   ├── ProductPreview.jsx      # Connected 3-column application shell (Sidebar, Workspace, Activity)
+│   ├── Features.jsx            # Four compact capability cards with inline icons and checklist points
+│   ├── LiveProductSandbox.jsx  # Interactive task sandbox with dynamic React state and progress animation
+│   ├── Philosophy.jsx          # Three core principles with inline icons and connected visual lines
+│   ├── HowItWorks.jsx          # Three-step alternating product journey with mini UI previews
+│   ├── FinalCTA.jsx            # Compact closing panel with work momentum sequence and task strip
+│   ├── Footer.jsx              # Structured footer with 3 navigation groups and legal bar
+│   └── EasterEgg.jsx           # Isolated keyboard listener for the secret W-O-R-K sequence
+├── App.jsx                     # Root application container assembling all sections with dividers
+├── main.jsx                    # React 19 entry point
+└── index.css                   # Tailwind v4 configuration and global design tokens
 
 public/
-└── favicon.svg             # Custom WorkNest SVG favicon (connected-grid icon)
+├── favicon.svg                 # Custom WorkNest SVG favicon
+└── icons.svg                   # SVG assets
 
-index.html                  # HTML entry with SEO meta tags and Google Fonts
-vite.config.js              # Vite + Tailwind plugin configuration
-README.md                   # This file
-DECISIONS.md                # Technical decision log
+index.html                      # HTML entry with SEO metadata and Google Fonts
+vite.config.js                  # Vite + Tailwind plugin configuration
+DECISIONS.md                    # Technical decisions and challenge reflection log
+README.md                       # Project overview and documentation
 ```
 
 ---
 
 ## Easter Egg
 
-Enter the Konami code anywhere on the page:
+Type:
 
-```
-↑ ↑ ↓ ↓ ← → ← → B A
-```
+`W → O → R → K`
 
-Or rapidly click the WorkNest logo in the navbar five times within two seconds.
+(or lowercase `w-o-r-k`) anywhere on the homepage to reveal the hidden WorkNest notification:
 
-When triggered, the message **"You found the nest. 🪺"** will appear.
+> *"Quiet mode unlocked ☕ — Nice catch. Now get back to work."*
+
+The notification automatically fades away after 3 seconds and ignores keystrokes inside form inputs.
 
 ---
 
 ## Honest Disclaimer
 
-All numbers shown in the product interface (78%, 68%, task counts, dates) are **UI demonstration data only**. They are not customer statistics, company metrics, revenue figures, or performance claims. No fake testimonials, customer names, company logos, or social proof of any kind are used.
+All numbers, metrics, and tasks shown in the product interface (e.g., milestone counts, percentages, project deadlines) are **UI demonstration data only**. They are not real customer statistics, company metrics, revenue figures, or performance claims.
+
+WorkNest is a fictional product, so no fake testimonials, fake user counts, fake ratings, or fake partner company logos are used.
